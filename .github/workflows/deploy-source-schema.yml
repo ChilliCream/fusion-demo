@@ -72,7 +72,7 @@ jobs:
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: Azure login
         uses: azure/login@v2
@@ -97,7 +97,7 @@ jobs:
             -p:ContainerImageTag=${{ needs.prepare.outputs.tag }} \
             -p:ContainerRegistry=${{ secrets.ACR_LOGIN_SERVER }} \
             -p:ContainerPort=${{ inputs.container_port }} \
-            -p:ContainerBaseImage=mcr.microsoft.com/dotnet/aspnet:10.0
+            -p:ContainerBaseImage=mcr.microsoft.com/dotnet/aspnet:11.0
 
       - name: Export Source Schema
         working-directory: ${{ inputs.project_path }}
@@ -112,7 +112,7 @@ jobs:
           mv "$SETTINGS_FILE.tmp" "$SETTINGS_FILE"
 
       - name: Upload Source Schema
-        uses: ChilliCream/nitro-fusion-upload@v16.7.5
+        uses: ChilliCream/nitro-fusion-upload@v16.7.7
         with:
           source-schema-files: ${{ inputs.schema_file }}
           tag: ${{ needs.prepare.outputs.version }}
@@ -181,7 +181,7 @@ jobs:
             --resource-group ${{ secrets.AZURE_RESOURCE_GROUP }}
 
       - name: Publish Gateway Schema
-        uses: ChilliCream/nitro-fusion-publish@v16.7.5
+        uses: ChilliCream/nitro-fusion-publish@v16.7.7
         with:
           source-schemas: ${{ inputs.source_schema_name }}
           tag: ${{ needs.prepare.outputs.version }}
