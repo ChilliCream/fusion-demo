@@ -2,8 +2,8 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
-    <HotChocolateVersion>16.7.7</HotChocolateVersion>
-    <NitroVersion>16.7.7</NitroVersion>
+    <HotChocolateVersion>16.7.8</HotChocolateVersion>
+    <NitroVersion>16.7.8</NitroVersion>
   </PropertyGroup>
   <ItemGroup Label="HotChocolate">
     <PackageVersion Include="HotChocolate" Version="$(HotChocolateVersion)" />
